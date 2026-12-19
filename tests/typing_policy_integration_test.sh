@@ -23,7 +23,7 @@ if uv run --project "$project/backend" ruff check --config "$project/backend/pyp
     exit 1
 fi
 grep 'ANN201' "$fixtures/diagnostic"
-if [ -d "$project/frontend" ]; then
+if [ -f "$project/frontend/.oxlintrc.json" ]; then
     test -x "$project/frontend/node_modules/.bin/oxlint"
     cat > "$fixtures/helpers.ts" <<'TYPESCRIPT'
 function internalValue(value: number) { return value + 1; }

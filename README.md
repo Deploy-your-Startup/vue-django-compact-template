@@ -49,7 +49,20 @@ for worker requirements and acceptance.
 
 ## Vue build
 
-Vue 3 and TypeScript live in backend/frontend. The backend Dockerfile builds
+Vue 3 and TypeScript live in frontend. The backend Dockerfile builds
 the UI in a Node stage and ships its static output with Django. PostgreSQL
 runs separately. Use Node 24 for local development. The browser test starts
 one server, builds the frontend and exercises the live API.
+
+The connection button demonstrates TanStack Vue Query. In `frontend`,
+`main.ts` registers the shared client from `queryClient.ts`. The component
+calls `useHealth(false)` and triggers `refetch()` on click. Use `useHealth()`
+to load on mount. The composable owns the query key and passes the cancellation
+signal to `services/backend.ts`, which checks the same-origin response from
+`GET /api/health`. Each click makes one attempt, even offline.
+
+The top-level `frontend/` and `backend/` directories ship in one image.
+From the project root, run `mise run frontend:build` for the Vue bundle or
+`docker build --build-context frontend=./frontend ./backend` for the image.
+The backend workflow watches both directories. The connection check uses
+TanStack Vue Query and the same-origin `/api/health` endpoint.

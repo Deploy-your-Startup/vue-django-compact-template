@@ -6,7 +6,7 @@ updates:
       routine-updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
-    directories: [/template/backend/frontend, /template/e2e_tests]
+    directories: [/template/frontend, /template/e2e_tests]
     schedule:
       interval: monthly
     open-pull-requests-limit: 2

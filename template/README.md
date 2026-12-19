@@ -57,3 +57,9 @@ startup template update --version <template-tag-or-commit>
 Review the diff, resolve any conflicts and run affected checks before committing.
 Updates do not commit, push or deploy. Vault configuration under group_vars is
 preserved; use startup's deployment/secrets commands to maintain it.
+
+The top-level `frontend/` and `backend/` directories ship in one image.
+From the project root, run `mise run frontend:build` for the Vue bundle or
+`docker build --build-context frontend=./frontend ./backend` for the image.
+The backend workflow watches both directories. The connection check uses
+TanStack Vue Query and the same-origin `/api/health` endpoint.

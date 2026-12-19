@@ -9,15 +9,17 @@ deployment. The backend build context and its workflow already travel together.
 
 ## Decision
 
-Keep Vue in backend/frontend. Vite emits a hashed bundle and index under
-api/static/compact. Django renders that generated index at the root and serves
+Keep Vue in the top-level frontend directory. Supply it to the backend image
+as a named Docker build context. Changes to either directory trigger the same
+workflow. TanStack Vue Query manages API request state. Vite emits a hashed bundle and index under
+backend/api/static/compact. Django renders that generated index at the root and serves
 the assets through the existing static path. Node runs during build and local
 development. Keep Django admin, CSRF, public pages and API routes on this origin.
 
 ## Consequences
 
 The UI ships with each backend image. Restart development after UI edits or
-run npm run build in backend/frontend. Playwright starts one application and
+run npm run build in frontend. Playwright starts one application and
 uses its isolated PostgreSQL database. Check both the page and the API.
 
 TypeScript 6 is pinned because vue-tsc 3.4.3 imports a compiler entry point
