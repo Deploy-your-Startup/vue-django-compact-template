@@ -48,7 +48,7 @@ jobs:
       platforms: linux/amd64,linux/arm64
       service: backend
       run_tests: true
-      run_e2e: false
+      run_e2e: true
       e2e_shards: 1
       require_coverage: true
       coverage_measured_from: Integration

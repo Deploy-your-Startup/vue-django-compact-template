@@ -3,10 +3,12 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.staticfiles import views
 from django.urls import path
+from django.views.generic import TemplateView
 
 from project.legal import legal_page
 
 urlpatterns = [
+    path("", TemplateView.as_view(template_name="compact/index.html")),
     path("impressum", legal_page),
     path("privacy", legal_page, {"page": "privacy"}),
     path("admin/", admin.site.urls),

@@ -1,2 +1,9 @@
 deployment
 coverage/
+
+**/node_modules
+.venv
+media
+static
+api/static/compact
+**/__pycache__

@@ -11,6 +11,7 @@ workflows:
       verify:
         setup: [setup.backend, setup.browser]
         checks:
+          - checks.frontend
           - checks.backend-lint
           - checks.integration
           - checks.browser-lint

@@ -19,6 +19,7 @@ _exclude:
   - '**/.venv'
   - '**/__pycache__'
   - '**/node_modules'
+  - backend/api/static/compact
   - '**/.pytest_cache'
   - '**/.ruff_cache'
   - '**/test-results'

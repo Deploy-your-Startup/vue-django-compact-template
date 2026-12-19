@@ -1,6 +1,15 @@
 version: 2
 # Batch routine updates monthly; security updates and automatic rebases stay enabled.
 updates:
+  - package-ecosystem: npm
+    groups:
+      routine-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    directories: [/backend/frontend, /e2e_tests]
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
   - package-ecosystem: pip
     open-pull-requests-limit: 2
     directories:

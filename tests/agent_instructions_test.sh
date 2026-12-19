@@ -64,6 +64,7 @@ with tempfile.TemporaryDirectory() as temporary:
     verify = stations["verify"]
     assert verify["setup"] == ["setup.backend", "setup.browser"]
     assert verify["checks"] == [
+        "checks.frontend",
         "checks.backend-lint",
         "checks.integration",
         "checks.browser-lint",

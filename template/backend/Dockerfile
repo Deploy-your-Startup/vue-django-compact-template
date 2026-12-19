@@ -1,3 +1,10 @@
+FROM node:24-bookworm-slim AS ui
+WORKDIR /build/frontend
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
 # Base image: Python slim with UV
 # Keep this tag on backend/.python-version and requires-python; uv must not
 # fetch another interpreter, so a mismatch fails the build instead.
@@ -18,6 +25,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # Copy application source code
 COPY . /app
+COPY --from=ui /build/api/static/compact /app/api/static/compact
 
 # Install the application (including its own setup) into the environment
 RUN --mount=type=cache,target=/root/.cache/uv \

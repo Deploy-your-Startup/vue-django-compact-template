@@ -1,3 +1,7 @@
+[tasks."frontend:build"]
+dir = "backend"
+run = "./make.sh build_ui"
+
 [tasks."backend:dev"]
 dir = "backend"
 run = "./make.sh run_dev"

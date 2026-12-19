@@ -1,10 +1,9 @@
 # Startup project instructions
 
-Django + FastAPI in one ASGI application with server-rendered pages and HTMX
-(ADR 0004). Each service has its own `AGENTS.md` with local rules.
+Vue, Django and FastAPI in one application image (ADRs 0004 and 0013). Each service has its own `AGENTS.md` with local rules.
 
 ```bash
-mise run dev
+mise run backend:dev
 mise run backend:lint
 mise run backend:test
 mise run e2e:test
@@ -69,6 +68,7 @@ and arrive through template updates; number project ADRs from 0100 upward.
 - [ADR 0009](docs/architecture/0009-monorepo.md) — adding a service, moving code or splitting the repository.
 - [ADR 0010](docs/architecture/0010-tests-as-specification.md) — specifying behaviour, writing a task or adding a requirement.
 - [ADR 0011](docs/architecture/0011-module-boundaries.md) — pragmatic module boundaries, allowed Django relationships and architecture checks.
+- [ADR 0013](docs/architecture/0013-vue-build.md) — changing the Vue build or browser tests.
 - [ADR 0012](docs/architecture/0012-startup-factory.md) — changing startup-interface.yaml or factory.yaml for Windmill.
 
 ## Project notes
