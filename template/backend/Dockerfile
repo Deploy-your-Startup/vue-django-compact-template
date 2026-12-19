@@ -1,4 +1,5 @@
-FROM node:24-bookworm-slim AS ui
+# Vite emits static assets. Share a native Node build across target architectures.
+FROM --platform=$BUILDPLATFORM node:24-bookworm-slim AS ui
 WORKDIR /build/frontend
 COPY --from=frontend /package*.json ./
 RUN npm ci

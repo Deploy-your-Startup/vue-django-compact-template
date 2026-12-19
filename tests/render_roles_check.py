@@ -61,6 +61,10 @@ with tempfile.TemporaryDirectory() as temporary:
     # project's Python and uv cannot quietly download a different one.
     python = (generated / "backend/.python-version").read_text().strip()
     dockerfile = (generated / "backend/Dockerfile").read_text()
+    # GIVEN a multi-platform release, WHEN building static assets, THEN only
+    # Node uses the builder architecture. Python stays on the requested target.
+    assert "FROM --platform=$BUILDPLATFORM node:24-bookworm-slim AS ui" in dockerfile
+    assert "COPY --from=ui /build/backend/api/static/compact /app/api/static/compact" in dockerfile
     assert f"FROM python:{python}-slim AS builder" in dockerfile
     assert "ENV UV_PYTHON_DOWNLOADS=never" in dockerfile
     assert f'requires-python = "~={python}.0"' in (generated / "backend/pyproject.toml").read_text()
