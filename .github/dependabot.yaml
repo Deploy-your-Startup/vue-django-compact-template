@@ -2,6 +2,10 @@ version: 2
 # Batch routine updates monthly; security updates and automatic rebases stay enabled.
 updates:
   - package-ecosystem: npm
+    groups:
+      routine-updates:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     directories: [/template/backend/frontend, /template/e2e_tests]
     schedule:
       interval: monthly
@@ -14,11 +18,6 @@ updates:
       interval: monthly
     groups:
       routine-updates:
-  - package-ecosystem: npm
-    directories: [/template/backend/frontend, /template/e2e_tests]
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 2
         patterns: ["*"]
         update-types: ["minor", "patch"]
   - package-ecosystem: uv
@@ -29,11 +28,6 @@ updates:
       interval: monthly
     groups:
       routine-updates:
-  - package-ecosystem: npm
-    directories: [/template/backend/frontend, /template/e2e_tests]
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 2
         patterns: ["*"]
         update-types: ["minor", "patch"]
   - package-ecosystem: docker
@@ -45,11 +39,6 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       routine-updates:
-  - package-ecosystem: npm
-    directories: [/template/backend/frontend, /template/e2e_tests]
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 2
         patterns: ["*"]
         update-types: ["minor", "patch"]
     directories:
@@ -69,10 +58,5 @@ updates:
       interval: monthly
     groups:
       routine-updates:
-  - package-ecosystem: npm
-    directories: [/template/backend/frontend, /template/e2e_tests]
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 2
         patterns: ["*"]
         update-types: ["minor", "patch"]
