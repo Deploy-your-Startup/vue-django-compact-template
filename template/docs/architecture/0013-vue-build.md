@@ -20,6 +20,9 @@ The UI ships with each backend image. Restart development after UI edits or
 run npm run build in backend/frontend. Playwright starts one application and
 uses its isolated PostgreSQL database. Check both the page and the API.
 
+TypeScript 6 is pinned because vue-tsc 3.4.3 imports a compiler entry point
+that TypeScript 7.1.2 no longer exports. Check both tools together on upgrade.
+
 ## Alternatives considered
 
 A separate frontend image adds routing and release coordination. Adding an

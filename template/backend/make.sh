@@ -39,9 +39,12 @@ if [ "${1:-}" == "run" ]; then
     uv run python -m uvicorn project.asgi:app --host "0.0.0.0" --port 8000
 fi
 
-if [ "${1:-}" == "run_dev" ]; then
+if [ "${1:-}" == "build_ui" ] || [ "${1:-}" == "run_dev" ]; then
     npm --prefix frontend ci --prefer-offline
     npm --prefix frontend run build
+fi
+
+if [ "${1:-}" == "run_dev" ]; then
     shift
     port=8000
     reload=true

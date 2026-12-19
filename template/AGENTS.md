@@ -1,10 +1,9 @@
 # Startup project instructions
 
-Django + FastAPI in one ASGI application with server-rendered pages and HTMX
-(ADR 0004). Each service has its own `AGENTS.md` with local rules.
+Vue, Django and FastAPI in one application image (ADRs 0004 and 0013). Each service has its own `AGENTS.md` with local rules.
 
 ```bash
-mise run dev
+mise run backend:dev
 mise run backend:lint
 mise run backend:test
 mise run e2e:test

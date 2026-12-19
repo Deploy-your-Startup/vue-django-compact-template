@@ -7,6 +7,8 @@ actions:
     argv: [./backend/make.sh, setup_local]
   setup.browser:
     argv: [mise, exec, --, ./e2e_tests/make.sh, setup_local]
+  checks.frontend:
+    argv: [mise, exec, --, ./backend/make.sh, build_ui]
   checks.backend-lint:
     argv: [./backend/make.sh, lint]
   checks.integration:

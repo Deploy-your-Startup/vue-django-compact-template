@@ -1,4 +1,4 @@
-name: Check generated Django project
+name: Check generated Vue and Django project
 
 on:
   pull_request:
@@ -63,6 +63,15 @@ jobs:
           adrs=$(grep -o 'docs/architecture/[^)]*\.md' AGENTS.md)
           test -n "$adrs"
           for adr in $adrs; do test -f "$adr" || { echo "missing $adr"; exit 1; }; done
+      - name: Build the release image and check its static bundle
+        working-directory: ../generated/backend
+        run: |
+          docker build -t compact-check .
+          docker run --rm compact-check sh -ec '
+            test -s api/static/compact/index.html
+            test -n "$(ls api/static/compact/assets/*.js)"
+            ! command -v node
+          '
       - name: Lint generated backend
         working-directory: ../generated/backend
         run: ./make.sh lint

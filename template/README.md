@@ -12,6 +12,7 @@ Mise exposes the existing development commands without managing Python or uv:
 
 ```bash
 mise tasks
+mise run frontend:build
 mise run backend:dev
 mise run backend:lint
 mise run backend:test
