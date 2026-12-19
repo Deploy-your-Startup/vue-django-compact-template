@@ -1,22 +1,18 @@
 <script setup lang="ts">
-import { ref } from "vue";
-const status = ref("");
-async function check() {
-  status.value = "Checking…";
-  try {
-    const response = await fetch("/api/health");
-    status.value = response.ok ? "Connected" : "Unavailable";
-  } catch {
-    status.value = "Unavailable";
-  }
-}
+import { useHealth } from "./composables/useHealth";
+
+const { refetch, isFetching, isError, isSuccess } = useHealth(false);
 </script>
 
 <template>
   <main>
     <h1>Vue + Django</h1>
-    <button @click="check">Check connection</button>
-    <p role="status">{{ status }}</p>
+    <button :disabled="isFetching" @click="refetch()">Check connection</button>
+    <p role="status">
+      <span v-if="isFetching">Checking…</span>
+      <span v-else-if="isError">Unavailable</span>
+      <span v-else-if="isSuccess">Connected</span>
+    </p>
     <a href="/privacy">Privacy</a> · <a href="/impressum">Legal notice</a>
   </main>
 </template>

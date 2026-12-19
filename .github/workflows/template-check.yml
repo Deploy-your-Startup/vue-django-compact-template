@@ -66,7 +66,7 @@ jobs:
       - name: Build the release image and check its static bundle
         working-directory: ../generated/backend
         run: |
-          docker build -t compact-check .
+          docker build --build-context frontend=../frontend -t compact-check .
           docker run --rm compact-check sh -ec '
             test -s api/static/compact/index.html
             test -n "$(ls api/static/compact/assets/*.js)"

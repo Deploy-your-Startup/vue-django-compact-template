@@ -4,5 +4,5 @@ import vue from "@vitejs/plugin-vue";
 export default defineConfig({
   plugins: [vue()],
   base: "/static/compact/",
-  build: { outDir: "../api/static/compact", emptyOutDir: true },
+  build: { outDir: "../backend/api/static/compact", emptyOutDir: true },
 });

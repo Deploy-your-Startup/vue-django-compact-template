@@ -14,6 +14,7 @@ WORKDIR /workspace/backend
 COPY backend/pyproject.toml backend/uv.lock backend/.python-version ./
 RUN uv sync --locked
 COPY backend/ ./
+COPY frontend/ /workspace/frontend/
 WORKDIR /workspace/e2e_tests
 COPY e2e_tests/ ./
 CMD ["./make.sh", "ci_e2e"]

@@ -40,8 +40,8 @@ if [ "${1:-}" == "run" ]; then
 fi
 
 if [ "${1:-}" == "build_ui" ] || [ "${1:-}" == "run_dev" ]; then
-    npm --prefix frontend ci --prefer-offline
-    npm --prefix frontend run build
+    npm --prefix ../frontend ci --prefer-offline
+    npm --prefix ../frontend run build
 fi
 
 if [ "${1:-}" == "run_dev" ]; then

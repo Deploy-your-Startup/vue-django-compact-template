@@ -1,8 +1,8 @@
 FROM node:24-bookworm-slim AS ui
 WORKDIR /build/frontend
-COPY frontend/package*.json ./
+COPY --from=frontend /package*.json ./
 RUN npm ci
-COPY frontend/ ./
+COPY --from=frontend / ./
 RUN npm run build
 
 # Base image: Python slim with UV
@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # Copy application source code
 COPY . /app
-COPY --from=ui /build/api/static/compact /app/api/static/compact
+COPY --from=ui /build/backend/api/static/compact /app/api/static/compact
 
 # Install the application (including its own setup) into the environment
 RUN --mount=type=cache,target=/root/.cache/uv \
