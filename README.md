@@ -1,4 +1,4 @@
-# Deploy your Startup — Django template
+# Deploy your Startup — Vue + Django Compact template
 
 A versioned Copier template for Django + FastAPI services, maintained through
 startup CLI. The generated project lives under `template/`; instructions for
@@ -15,7 +15,7 @@ gh auth setup-git
 startup doctor
 startup bootstrap --kind fullstack --provider hetzner --domain-owned \
   --project-name my-startup --base-domain example.com \
-  --template https://github.com/Deploy-your-Startup/django-backend-template.git \
+  --template https://github.com/Deploy-your-Startup/vue-django-compact-template.git \
   --without-auth
 ```
 
@@ -45,3 +45,10 @@ Each generated project declares its available commands and resources in
 Hub stations in [factory.yaml](template/factory.yaml). Copier preserves both
 files on update. See [ADR 0012](template/docs/architecture/0012-startup-factory.md)
 for worker requirements and acceptance.
+
+## Vue build
+
+Vue 3 and TypeScript live in backend/frontend. The backend Dockerfile builds
+the UI in a Node stage and ships its static output with Django. PostgreSQL
+runs separately. Use Node 24 for local development. The browser test starts
+one server, builds the frontend and exercises the live API.

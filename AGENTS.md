@@ -1,4 +1,4 @@
-# django-backend-template contributor instructions
+# vue-django-compact-template contributor instructions
 
 This repository supplies the shared foundation for Deploy Your Startup.
 Read README.md and the existing workflows before changing it. Keep public

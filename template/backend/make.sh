@@ -40,6 +40,8 @@ if [ "${1:-}" == "run" ]; then
 fi
 
 if [ "${1:-}" == "run_dev" ]; then
+    npm --prefix frontend ci --prefer-offline
+    npm --prefix frontend run build
     shift
     port=8000
     reload=true
