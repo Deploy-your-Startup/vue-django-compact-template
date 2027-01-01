@@ -98,7 +98,7 @@ jobs:
           grep -q 'filename="api/routes.py"' coverage/cobertura.xml
           ls coverage/integration.coverage coverage/e2e.coverage.*
       - name: Report coverage of the generated project
-        uses: Deploy-your-Startup/deploy/.github/actions/coverage-report@c6e52754d89af64ff0e2eef4caf7e7bb7283145a # v2.3.0
+        uses: Deploy-your-Startup/deploy/.github/actions/coverage-report@feb4bca19297939af7238535994d3ee6fbe55d0d # v2.7.0
         with:
           title: Coverage of the generated project
           comment_key: generated-project
